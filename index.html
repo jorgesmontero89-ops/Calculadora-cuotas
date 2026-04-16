@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora: ¿Conviene cuotas o contado?</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input, button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+    }
+
+    button {
+      background: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    #resultado {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>¿Conviene cuotas?</h2>
+
+  <input type="number" id="contado" placeholder="Precio contado">
+  <input type="number" id="cuotasTotal" placeholder="Total en cuotas">
+  <input type="number" id="cantidadCuotas" placeholder="Cantidad de cuotas">
+
+  <button onclick="calcular()">Calcular</button>
+
+  <div id="resultado"></div>
+</div>
+
+<script>
+function calcular() {
+  let contado = parseFloat(document.getElementById("contado").value);
+  let cuotasTotal = parseFloat(document.getElementById("cuotasTotal").value);
+  let cantidad = parseFloat(document.getElementById("cantidadCuotas").value);
+
+  if (!contado || !cuotasTotal || !cantidad) {
+    document.getElementById("resultado").innerText = "Completá todos los campos";
+    return;
+  }
+
+  let diferencia = cuotasTotal - contado;
+  let interes = ((diferencia / contado) * 100).toFixed(2);
+  let cuotaMensual = (cuotasTotal / cantidad).toFixed(2);
+
+  let mensaje = "";
+
+  if (diferencia > 0) {
+    mensaje = "Conviene pagar al contado";
+  } else {
+    mensaje = "Conviene pagar en cuotas";
+  }
+
+  document.getElementById("resultado").innerHTML = `
+    Diferencia: $${diferencia.toFixed(2)} <br>
+    Interés: ${interes}% <br>
+    Cuota mensual: $${cuotaMensual} <br><br>
+    👉 ${mensaje}
+  `;
+}
+</script>
+
+</body>
+</html>
